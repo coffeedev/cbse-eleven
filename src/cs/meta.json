@@ -1,0 +1,85 @@
+{
+ "units": [
+  {
+   "chs": [
+    1,
+    2,
+    3
+   ],
+   "marks": 10
+  },
+  {
+   "chs": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "marks": 45
+  },
+  {
+   "chs": [
+    12,
+    13
+   ],
+   "marks": 15
+  }
+ ],
+ "mocks": 20,
+ "paper": {
+  "total": 70,
+  "minutes": 180,
+  "note": "Board pattern: 70 marks (theory), 3 hours, modelled on CBSE's current Computer Science (083) sample papers: Section A 21 one-mark questions (19 multiple choice and 2 assertion-reason); Section B 2-mark questions; Section C 3-mark questions; Section D 4 questions of 4 marks; Section E 5-mark questions. Where CBSE gives an internal choice, this app gives one extra question in Sections B, C and E and counts your best answers. The 30-mark practical is assessed in school.",
+  "secs": [
+   {
+    "part": "Section A",
+    "title": "Questions 1 to 19: multiple choice. (19 × 1 = 19)",
+    "kind": "mcq",
+    "count": 19,
+    "m": 1
+   },
+   {
+    "part": "Section A",
+    "title": "Questions 20 and 21: assertion-reason. (2 × 1 = 2)",
+    "kind": "ar",
+    "count": 2,
+    "m": 1
+   },
+   {
+    "part": "Section B",
+    "title": "Answer any SEVEN questions. (7 × 2 = 14)",
+    "kind": "w2",
+    "count": 8,
+    "attempt": 7,
+    "m": 2
+   },
+   {
+    "part": "Section C",
+    "title": "Answer any THREE questions. (3 × 3 = 9)",
+    "kind": "w3",
+    "count": 4,
+    "attempt": 3,
+    "m": 3
+   },
+   {
+    "part": "Section D",
+    "title": "Answer ALL FOUR questions. (4 × 4 = 16)",
+    "kind": "cb",
+    "count": 4,
+    "m": 4
+   },
+   {
+    "part": "Section E",
+    "title": "Answer any TWO questions. (2 × 5 = 10)",
+    "kind": "w5",
+    "count": 3,
+    "attempt": 2,
+    "m": 5
+   }
+  ]
+ }
+}

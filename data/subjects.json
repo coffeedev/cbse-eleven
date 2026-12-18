@@ -36,7 +36,7 @@
   "name": "English Core",
   "short": "English",
   "group": "Compulsory language",
-  "desc": "",
+  "desc": "Reading, grammar, writing tasks, and the prescribed chapters of Hornbill and Snapshots.",
   "ready": false
  },
  {
@@ -44,7 +44,7 @@
   "name": "Computer Science",
   "short": "Computer Science",
   "group": "Optional",
-  "desc": "",
-  "ready": false
+  "desc": "13 chapters: computer systems, number systems and Boolean logic, Python programming, and society, law and ethics.",
+  "ready": true
  }
 ]

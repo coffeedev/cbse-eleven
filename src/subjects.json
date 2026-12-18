@@ -3,6 +3,6 @@
  {"id": "chem", "name": "Chemistry", "short": "Chemistry", "group": "Core subject", "desc": "9 units, from basic concepts and atomic structure to organic chemistry and hydrocarbons."},
  {"id": "math", "name": "Mathematics", "short": "Maths", "group": "Core subject", "desc": "14 chapters, from sets, functions and trigonometry to calculus, statistics and probability."},
  {"id": "bio", "name": "Biology", "short": "Biology", "group": "Core subject", "desc": "19 chapters, from the living world and plant and animal diversity to plant and human physiology."},
- {"id": "eng", "name": "English Core", "short": "English", "group": "Compulsory language", "desc": ""},
- {"id": "cs", "name": "Computer Science", "short": "Computer Science", "group": "Optional", "desc": ""}
+ {"id": "eng", "name": "English Core", "short": "English", "group": "Compulsory language", "desc": "Reading, grammar, writing tasks, and the prescribed chapters of Hornbill and Snapshots."},
+ {"id": "cs", "name": "Computer Science", "short": "Computer Science", "group": "Optional", "desc": "13 chapters: computer systems, number systems and Boolean logic, Python programming, and society, law and ethics."}
 ]

@@ -11,7 +11,8 @@ const AR_OPTS = [
   'A is true, but R is false.',
   'A is false, but R is true.',
 ];
-const TAG = q => q.k === 'ar' ? 'ar' : q.k === 'w' ? (q.cb ? 'cb' : 'w' + q.m) : q.k;
+// q.t (optional) puts a question in a named pool, e.g. English 'rc' or 'gram'; mock sections draw from it by kind.
+const TAG = q => q.t ? q.t : q.k === 'ar' ? 'ar' : q.k === 'w' ? (q.cb ? 'cb' : 'w' + q.m) : q.k;
 let errors = 0;
 const err = (...a) => { errors++; console.error('ERROR', ...a); };
 
@@ -45,7 +46,7 @@ function buildSubject(sid) {
         if (!q.a) err(id, 'vsa needs a');
         out = {id, ch: c.n, k: 'vsa', m: 1, q: q.q, a: q.a, x: q.x, kw: q.kw || [q.a]};
       } else if (q.k === 'w') {
-        if (![2, 3, 4, 5].includes(q.m)) err(id, 'bad marks', q.m);
+        if (![2, 3, 4, 5, 6, 8, 10].includes(q.m)) err(id, 'bad marks', q.m);
         if (q.cb && q.m !== 4) err(id, 'case-based must be 4 marks');
         if (!Array.isArray(q.pts) || !q.pts.length) err(id, 'w needs pts');
         out = {id, ch: c.n, k: 'w', m: q.m, q: q.q, pts: q.pts};
@@ -53,6 +54,7 @@ function buildSubject(sid) {
         if (q.sol) out.sol = q.sol;
       } else { err(id, 'unknown kind', q.k); continue; }
       if (!out.q || typeof out.q !== 'string') err(id, 'missing question text');
+      if (q.t) { if (!/^[a-z]+$/.test(q.t)) err(id, 'bad tag', q.t); out.t = q.t; }
       if (q.nomock) out.nomock = true;
       for (const k of Object.keys(out)) if (out[k] === undefined) delete out[k];
       bank.push(out);
@@ -69,7 +71,7 @@ function buildSubject(sid) {
   const R = rng([...sid].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7));
   const used = new Map();
   const pool = {};
-  for (const q of bank) if (!q.nomock) { const t = q.ar ? 'ar' : TAG(q); (pool[t] = pool[t] || []).push(q); }
+  for (const q of bank) if (!q.nomock) { const t = q.t || (q.ar ? 'ar' : TAG(q)); (pool[t] = pool[t] || []).push(q); }
   const mocks = [];
   for (let i = 1; i <= (meta.mocks || 20); i++) {
     const inMock = new Set(), chUse = {};
@@ -102,7 +104,7 @@ function buildSubject(sid) {
 
   const data = {id: sid, chapters, bank, mocks, paper: {total: meta.paper.total, minutes: meta.paper.minutes, note: meta.paper.note}};
   fs.writeFileSync(path.join(ROOT, 'data', sid + '.json'), JSON.stringify(data));
-  const kinds = {}; for (const q of bank) { const t = q.ar ? 'ar' : TAG(q); kinds[t] = (kinds[t] || 0) + 1; }
+  const kinds = {}; for (const q of bank) { const t = q.t || (q.ar ? 'ar' : TAG(q)); kinds[t] = (kinds[t] || 0) + 1; }
   const maxUse = Math.max(0, ...used.values());
   console.log(`${sid}: ${chapters.length} chapters, ${bank.length} questions`, JSON.stringify(kinds), `mocks ${mocks.length}, most reused question appears in ${maxUse} mocks`);
   return {meta, chapters, bank};

@@ -339,12 +339,30 @@ const VERBS = [
   [/\b(balance)/i, 'Balance', 'Write oxidation numbers (or half-reactions), balance the atoms that change, then O with H₂O and H with H⁺ (or OH⁻ in basic medium), and finally the charge with electrons.'],
   [/\b(draw|sketch|labelled diagram|label)/i, 'Draw', 'Draw a neat, large diagram with a pencil and label every part asked for. Add a title. Then write the points or answer.'],
   [/\b(calculate|compute|find|determine|evaluate|estimate|how much|how many|what is the value)/i, 'Solve', 'Write what is given (with units), the formula, the substitution, and the answer with its unit and sensible significant figures.'],
-  [/\b(explain|describe|discuss|elaborate|account for|give reason|why)/i, 'Explain', 'State the idea in one line, then give the reason or mechanism step by step. Use the scientific terms and an example or equation where it fits.'],
+  [/\b(explain|describe|discuss|elaborate|account for|give reason|why)/i, 'Explain', 'State the idea in one line, then give the reason or mechanism step by step. Use the key terms of the subject and an example, equation or code line where it fits.'],
   [/\b(state|mention|list|name|give any|enumerate|write)/i, 'State', 'Just list the points asked for, each in one line. No long explanation is needed.'],
   [/\b(define|definition|meaning|what is|what are|what do you mean)/i, 'Define', 'Give the meaning in one clear sentence with the key words, and add the formula, SI unit or an example if there is room.'],
 ];
+const ENG_TIPS = {
+  rc: ['<b>Unseen passage:</b> read the questions first, then the passage. Mark the lines each answer comes from.', 'Answer in your own words where asked; for vocabulary questions, the word must fit the sentence in the passage.'],
+  data: ['<b>Case-based passage with data:</b> read the chart or table heading, units and highest/lowest values before the questions.', 'Quote the figure that supports each answer. Inference questions need a reason from the data.'],
+  note: ['<b>Note making (5) + summary (3):</b> give a title, number and indent the main points and sub-points, use at least four abbreviations and list them in a key.', 'The summary is a paragraph of up to 50 words written from your notes, in full sentences. No abbreviations in the summary.'],
+  gram: ['<b>Grammar:</b> read the whole sentence before choosing. Check the time clue (yesterday, since, by next year) for tenses, and the subject for agreement.'],
+  ad: ['<b>Classified advertisement (3 marks):</b> a box, the heading in capitals (FOR SALE, SITUATION VACANT, TO-LET…), the key details in short phrases, and the contact details. Up to 50 words.'],
+  poster: ['<b>Poster (3 marks):</b> a box, a catchy slogan, the event or message, date, time and venue (if any), a line of appeal and the issuing organisation. Up to 50 words. Keep it visual.'],
+  speech: ['<b>Speech (5 marks: format 1, content 2, expression 2):</b> greet the audience, introduce yourself and the topic, give 3–4 points with examples, and end with a call to action and a thank you. 120–150 words.'],
+  debate: ['<b>Debate (5 marks):</b> address the chair, judges and opponents, state whether you speak for or against the motion, give 3–4 strong arguments, rebut the other side, and end firmly. 120–150 words.'],
+  pext: ['<b>Poetry extract:</b> name the poem and poet in your mind first. Answer each part briefly: meaning, poetic device, tone or theme.'],
+  hext: ['<b>Prose extract:</b> place the extract in the story: who is speaking, to whom, and what happened just before. Answer each part in a line or two.'],
+  sext: ['<b>Snapshots extract:</b> place the extract in the story, then answer each part briefly with a detail from the text.'],
+  hsa: ['<b>Short answer (40–50 words):</b> answer the question in the first line, then support it with one detail from the text and one inference of your own.'],
+  ssa: ['<b>Short answer (40–50 words):</b> answer in the first line, then support it with a detail from the story and one inference.'],
+  hla: ['<b>Long answer (120–150 words):</b> a short introduction naming the text, two or three body paragraphs with incidents from the text, and a conclusion that goes beyond the text (your view or a link to life today).'],
+  sla: ['<b>Long answer (120–150 words):</b> introduce the story and the point you will make, support it with two or three incidents, and end with your own evaluation.'],
+};
 function readHelp(q) {
   const tips = [];
+  if (q.t && ENG_TIPS[q.t]) return [...ENG_TIPS[q.t]];
   if (q.ar) { tips.push('<b>Assertion-reason:</b> first decide whether A is true and whether R is true, separately.'); tips.push('Only if both are true, ask: does R explain <i>why</i> A happens? A true fact that is not the reason gives option (b).'); }
   else if (q.k === 'mcq') { tips.push('Read the whole stem before the options. Decide which law, formula or fact it is testing.'); if (/\bnot\b|incorrect|except|false|odd/i.test(q.q)) tips.push('<b>Negative question:</b> it asks for the option that does <i>not</i> fit. Three options will share a feature; pick the odd one out.'); if (/\d/.test(q.q)) tips.push('For a numerical MCQ, check the units and do a quick estimate before you calculate. The wrong options are often the answers you get from a common slip.'); else tips.push('Cross out the options you know are wrong, then compare the rest.'); }
   else if (q.k === 'fib') tips.push('Read the sentence once with the blank and think of the exact term.');
@@ -352,11 +370,16 @@ function readHelp(q) {
   else if (q.k === 'vsa') tips.push('One word, one value or one sentence. Give the unit with a number.');
   else if (q.k === 'tf') tips.push('Look for absolute words (always, never, only, all). One wrong word makes the whole statement false.');
   else {
-    if (q.cb) tips.push('<b>Case-based question:</b> read the passage first, then each part. Most answers are in the passage or follow from it with one law or formula. Answer every part, and only one of the parts marked OR.');
+    if (q.cb) tips.push('<b>Case-based question:</b> read the passage first, then each part. Most answers are in the passage or follow from it. Answer every part, and only one of the parts marked OR.');
+    if (q.id.startsWith('cs-')) {
+      if (/\boutput|predict|trace|what will be (printed|displayed)/i.test(q.q)) tips.push('<b>Predict the output:</b> trace the code line by line on paper. Keep a small table of each variable after every line or loop pass, then write exactly what print() shows, one line per print.');
+      else if (/write (a |the )?(python )?(program|code|function|statement)/i.test(q.q)) tips.push('<b>Write a program:</b> read the input, process it, print the output. Use clear variable names, correct indentation and a comment or two. Marks go to correct logic first, then syntax.');
+      else if (/error|correct the code|rewrite the code/i.test(q.q)) tips.push('<b>Find the error:</b> look for missing colons, wrong indentation, unmatched brackets or quotes, wrong case (True, None), and using a variable before it is assigned. Underline each error and write the corrected line.');
+    }
     for (const [re, label, tip] of VERBS) if (re.test(q.q)) { tips.push(`<b>Command word: ${label}.</b> ${tip}`); break; }
     if (q.sol && !q.cb) tips.push('Work it on paper first, then compare with the worked solution. Marks are given step by step: formula, substitution, answer with unit.');
     const any = q.q.match(/any\s+(two|three|four|five|\d+)/i);
-    const pts = {2: '2 points, or a formula with one step of working (2 to 4 lines)', 3: '3 points, or a short derivation or numerical with each step shown', 4: 'about four short answers, one for each part', 5: 'a full answer: a derivation, a labelled diagram with explanation, or a numerical with every step (about one page)'}[q.m];
+    const pts = q.id.startsWith('cs-') ? {2: '2 points, or a few lines of code', 3: '3 points, or a short program or output with each step shown', 4: 'about four short answers, one for each part', 5: 'a full answer: a complete program with comments, or a detailed explanation (about one page)'}[q.m] : {2: '2 points, or a formula with one step of working (2 to 4 lines)', 3: '3 points, or a short derivation or numerical with each step shown', 4: 'about four short answers, one for each part', 5: 'a full answer: a derivation, a labelled diagram with explanation, or a numerical with every step (about one page)'}[q.m];
     if (pts && !q.cb) tips.push(`<b>${q.m} marks</b> means ${pts}.`);
     if (any) tips.push(`It says <b>any ${esc(any[1])}</b>: write exactly that many good points. Extra points earn nothing.`);
   }
@@ -538,7 +561,7 @@ function viewHome() {
     <li><b>Study by chapter.</b> Key ideas for each chapter, then practise its MCQs, assertion-reason questions, one-mark answers, numericals, case-based and long answers.</li>
     <li><b>Read the question first.</b> Every question has a "How to read this question" hint: the command word, how many points the marks need, and traps to avoid.</li>
     <li><b>Right or wrong, with why.</b> One-mark answers are checked straight away. Written answers are marked against the model answer${SAMPLE ? ' by Claude, or by you' : ' by you, using the key points'}.</li>
-    <li><b>20 mock papers per subject.</b> Sections A to E with the marks of the CBSE paper (70 for Physics, Chemistry and Biology, 80 for Maths), with a 3-hour countdown.</li>
+    <li><b>20 mock papers per subject.</b> Sections with the marks of the CBSE paper (70 for Physics, Chemistry, Biology and Computer Science, 80 for Maths and English Core), with a 3-hour countdown.</li>
   </ul></div></section>
   <h2>Subjects</h2>
   <div class="grid">${D.subjects.map(s => `<a class="card subj${s.ready ? '' : ' off'}" href="${s.ready ? '#s-' + s.id : '#home'}" ${s.ready ? '' : 'aria-disabled="true"'}><span class="small mute">${esc(s.group)}</span><h3>${esc(s.name)}</h3><span class="small">${s.ready ? esc(s.desc) : 'Coming soon: answers are being written.'}</span></a>`).join('')}</div>`);
@@ -749,7 +772,7 @@ function viewResult() {
   const typed = mock.secs.flatMap(s => s.qs).map(id => D.byId.get(id)).filter(q => q.k === 'w' && att.resp[q.id] && att.resp[q.id].trim() && att.wm[q.id]?.s == null);
   let h = `<p class="crumb"><a href="#mocks-${lr.sid}">← ${esc(subj(lr.sid).short)} mock exams</a></p><h1>${esc(subj(lr.sid).short)} · ${esc(mock.title)}: result</h1>
   <div class="hero"><div><div class="big">${fmtM(sc.total)} <span class="mute" style="font-size:.5em">/ ${sc.max}</span></div>
-    <div class="stats"><div class="stat"><b>${fmtM(sc.auto)}/${sc.autoMax}</b><span class="small mute">Section A, marked automatically</span></div><div class="stat"><b>${fmtM(sc.wr)}/${sc.wrMax}</b><span class="small mute">written parts marked so far</span></div><div class="stat"><b>${hms(att.used)}</b><span class="small mute">time used${att.auto ? ' (auto-submitted)' : ''}</span></div></div>
+    <div class="stats"><div class="stat"><b>${fmtM(sc.auto)}/${sc.autoMax}</b><span class="small mute">objective questions, marked automatically</span></div><div class="stat"><b>${fmtM(sc.wr)}/${sc.wrMax}</b><span class="small mute">written parts marked so far</span></div><div class="stat"><b>${hms(att.used)}</b><span class="small mute">time used${att.auto ? ' (auto-submitted)' : ''}</span></div></div>
     ${sc.pend ? `<div class="panel"><b>${sc.pend} written answer${sc.pend > 1 ? 's' : ''} still to mark.</b> Open each one below and mark it against the key points${SAMPLE ? ', or let Claude mark all typed answers at once' : ''}. Questions you wrote on paper: open them and mark yourself too.${SAMPLE && typed.length ? `<div class="row" style="margin-top:8px"><button class="btn pri" id="aiall">Mark ${typed.length} typed answer${typed.length > 1 ? 's' : ''} with Claude</button><span class="small mute" id="aist"></span></div>` : ''}</div>` : ''}</div>
     <div class="card scroll"><table><thead><tr><th>Part</th><th class="n">Marks</th></tr></thead><tbody>${Object.entries(sc.parts).map(([p, v]) => `<tr><td>${esc(p)}${barHTML(v.max ? v.m / v.max : 0)}${v.pend ? `<span class="small mute">${v.pend} to mark</span>` : ''}</td><td class="n">${fmtM(v.m)} / ${v.max}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="row" style="justify-content:space-between"><h2 style="margin:0">Review every question</h2><label class="row"><input type="checkbox" id="onlyw" style="width:20px;height:20px"> Only wrong, unanswered or unmarked</label></div><div id="rv">`;
