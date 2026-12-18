@@ -37,7 +37,7 @@
   "short": "English",
   "group": "Compulsory language",
   "desc": "Reading, grammar, writing tasks, and the prescribed chapters of Hornbill and Snapshots.",
-  "ready": false
+  "ready": true
  },
  {
   "id": "cs",

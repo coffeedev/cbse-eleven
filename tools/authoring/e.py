@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0, '../cs')
+import sys; sys.path.insert(0, '.')
 import w as W
 from w import mcq, ar, vsa
 W.OUT = 'C:/Code/github/cbse-eleven/src/eng/'

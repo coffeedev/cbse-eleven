@@ -33,7 +33,7 @@
  "paper": {
   "total": 70,
   "minutes": 180,
-  "note": "Board pattern: 70 marks (theory), 3 hours, modelled on CBSE's current Computer Science (083) sample papers: Section A 21 one-mark questions (19 multiple choice and 2 assertion-reason); Section B 2-mark questions; Section C 3-mark questions; Section D 4 questions of 4 marks; Section E 5-mark questions. Where CBSE gives an internal choice, this app gives one extra question in Sections B, C and E and counts your best answers. The 30-mark practical is assessed in school.",
+  "note": "70 marks (theory), 3 hours, modelled on CBSE's current Computer Science (083) sample papers: Section A 21 one-mark questions (19 multiple choice and 2 assertion-reason); Section B 2-mark questions; Section C 3-mark questions; Section D 4 questions of 4 marks; Section E 5-mark questions. Where CBSE gives an internal choice, this app gives one extra question in Sections B, C and E and counts your best answers. The 30-mark practical is assessed in school.",
   "secs": [
    {
     "part": "Section A",

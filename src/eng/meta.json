@@ -8,7 +8,7 @@
  "mocks": 20,
  "paper": {
   "total": 80, "minutes": 180,
-  "note": "Board pattern (English Core 301, 2025-26): 80 marks, 3 hours. Section A Reading (26): an unseen passage (10), a case-based factual passage (8), note making and summary (8). Section B Grammar and Creative Writing (23): 7 of 8 grammar questions, a classified advertisement, a poster, a speech and a debate (one of two each). Section C Literature (31): extracts from Hornbill poetry and prose and from Snapshots, short answers (3 of 4 from Hornbill, 1 of 2 from Snapshots) and two long answers. Passages, notes and writing tasks are marked by you against the model answer.",
+  "note": "English Core (301), 2025-26: 80 marks, 3 hours. Section A Reading (26): an unseen passage (10), a case-based factual passage (8), note making and summary (8). Section B Grammar and Creative Writing (23): 7 of 8 grammar questions, a classified advertisement, a poster, a speech and a debate (one of two each). Section C Literature (31): extracts from Hornbill poetry and prose and from Snapshots, short answers (3 of 4 from Hornbill, 1 of 2 from Snapshots) and two long answers. Passages, notes and writing tasks are marked by you against the model answer.",
   "secs": [
    {"part": "Section A", "title": "1. Read the passage and answer the questions. (10)", "kind": "rc", "count": 1, "m": 10},
    {"part": "Section A", "title": "2. Read the case-based passage and answer the questions. (8)", "kind": "data", "count": 1, "m": 8},
