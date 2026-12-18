@@ -1,0 +1,30 @@
+{
+ "units": [
+  {"chs": [1, 2, 3], "marks": 26},
+  {"chs": [4, 5, 6, 7, 8, 9], "marks": 23},
+  {"chs": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "marks": 18},
+  {"chs": [20, 21, 22, 23, 24], "marks": 13}
+ ],
+ "mocks": 20,
+ "paper": {
+  "total": 80, "minutes": 180,
+  "note": "Board pattern (English Core 301, 2025-26): 80 marks, 3 hours. Section A Reading (26): an unseen passage (10), a case-based factual passage (8), note making and summary (8). Section B Grammar and Creative Writing (23): 7 of 8 grammar questions, a classified advertisement, a poster, a speech and a debate (one of two each). Section C Literature (31): extracts from Hornbill poetry and prose and from Snapshots, short answers (3 of 4 from Hornbill, 1 of 2 from Snapshots) and two long answers. Passages, notes and writing tasks are marked by you against the model answer.",
+  "secs": [
+   {"part": "Section A", "title": "1. Read the passage and answer the questions. (10)", "kind": "rc", "count": 1, "m": 10},
+   {"part": "Section A", "title": "2. Read the case-based passage and answer the questions. (8)", "kind": "data", "count": 1, "m": 8},
+   {"part": "Section A", "title": "3. Note making (5) and summary (3). (8)", "kind": "note", "count": 1, "m": 8},
+   {"part": "Section B", "title": "4–5. Grammar: answer any SEVEN of the eight. (7 × 1 = 7)", "kind": "gram", "count": 8, "attempt": 7, "m": 1},
+   {"part": "Section B", "title": "6. Classified advertisement: answer any ONE. (3)", "kind": "ad", "count": 2, "attempt": 1, "m": 3},
+   {"part": "Section B", "title": "7. Poster: answer any ONE. (3)", "kind": "poster", "count": 2, "attempt": 1, "m": 3},
+   {"part": "Section B", "title": "8. Speech: answer any ONE. (5)", "kind": "speech", "count": 2, "attempt": 1, "m": 5},
+   {"part": "Section B", "title": "9. Debate: answer any ONE. (5)", "kind": "debate", "count": 2, "attempt": 1, "m": 5},
+   {"part": "Section C", "title": "10. Poetry extract (Hornbill): answer any ONE. (3)", "kind": "pext", "count": 2, "attempt": 1, "m": 3},
+   {"part": "Section C", "title": "11. Prose extract (Hornbill): answer any ONE. (3)", "kind": "hext", "count": 2, "attempt": 1, "m": 3},
+   {"part": "Section C", "title": "12. Extract (Snapshots): answer any ONE. (4)", "kind": "sext", "count": 2, "attempt": 1, "m": 4},
+   {"part": "Section C", "title": "13. Answer any THREE in 40–50 words each (Hornbill). (3 × 2 = 6)", "kind": "hsa", "count": 4, "attempt": 3, "m": 2},
+   {"part": "Section C", "title": "14. Answer any ONE in 40–50 words (Snapshots). (3)", "kind": "ssa", "count": 2, "attempt": 1, "m": 3},
+   {"part": "Section C", "title": "15. Answer any ONE in 120–150 words (Hornbill). (6)", "kind": "hla", "count": 2, "attempt": 1, "m": 6},
+   {"part": "Section C", "title": "16. Answer any ONE in 120–150 words (Snapshots). (6)", "kind": "sla", "count": 2, "attempt": 1, "m": 6}
+  ]
+ }
+}
