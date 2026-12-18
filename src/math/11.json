@@ -8,7 +8,7 @@
 ],"qs":[
 {"k":"mcq","q":"The point (−3, 1, 2) lies in octant","o":["I","II","III","IV"],"a":1,"x":"Signs (−, +, +) give octant II."},
 {"k":"mcq","q":"A point on the y-axis has coordinates of the form","o":["(x, 0, 0)","(0, y, 0)","(0, 0, z)","(x, y, 0)"],"a":1,"x":"x = z = 0 on the y-axis."},
-{"k":"mcq","q":"The distance between (2, 3, 5) and (4, 3, 1) is","o":["2√5","√20","Both A and B","6"],"a":2,"x":"√(4 + 0 + 16) = √20 = 2√5."},
+{"k":"mcq","q":"The distance between (2, 3, 5) and (4, 3, 1) is","o":["2√5","2√3","6","4"],"a":0,"x":"√(4 + 0 + 16) = √20 = 2√5."},
 {"k":"mcq","q":"The distance of (3, 4, 12) from the origin is","o":["13","19","12","√19"],"a":0,"x":"√(9 + 16 + 144) = 13."},
 {"k":"mcq","q":"The equation of the XY-plane is","o":["x = 0","y = 0","z = 0","x + y = 0"],"a":2,"x":"Every point on it has z = 0."},
 {"k":"mcq","q":"The number of octants formed by the coordinate planes is","o":["4","6","8","12"],"a":2,"x":"Three planes divide space into 8 parts."},

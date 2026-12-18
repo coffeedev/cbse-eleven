@@ -1,13 +1,13 @@
 {"n":14,"name":"Probability","notes":[
-"A random experiment has more than one possible outcome and we cannot predict which will occur. The set of all outcomes is the sample space S; each element is a sample point.",
-"An event is a subset of S. Kinds: impossible event φ, sure event S, simple event (one sample point), compound event (more than one). An event E occurs if the outcome is in E.",
+"This chapter works with events of a random experiment: an event is a set of outcomes. For equally likely outcomes, count the favourable outcomes and divide by the total number of outcomes.",
+"Kinds of events: impossible event φ, sure event S (all outcomes), simple event (one outcome), compound event (more than one). An event E occurs if the outcome of the experiment is in E.",
 "Algebra of events: 'not A' = A′ = S − A; 'A or B' = A ∪ B; 'A and B' = A ∩ B; 'A but not B' = A − B = A ∩ B′.",
 "Mutually exclusive events: A ∩ B = φ (cannot happen together). Exhaustive events: E₁ ∪ E₂ ∪ … ∪ Eₙ = S. Mutually exclusive and exhaustive events partition S.",
 "Axiomatic probability: P(E) ≥ 0; P(S) = 1; for mutually exclusive E and F, P(E ∪ F) = P(E) + P(F). For equally likely outcomes P(E) = n(E)/n(S).",
 "Rules: P(φ) = 0; 0 ≤ P(E) ≤ 1; P(not A) = 1 − P(A); P(A ∪ B) = P(A) + P(B) − P(A ∩ B); P(A − B) = P(A) − P(A ∩ B).",
 "Counting with combinations is often needed: e.g. P(2 red balls from a bag) = (ways to choose 2 red)/(ways to choose any 2)."
 ],"qs":[
-{"k":"mcq","q":"The number of sample points when two coins are tossed is","o":["2","3","4","8"],"a":2,"x":"{HH, HT, TH, TT}."},
+{"k":"mcq","q":"If P(A) = 0.42, P(B) = 0.48 and P(A and B) = 0.16, then P(not A) is","o":["0.58","0.52","0.42","0.84"],"a":0,"x":"1 − 0.42."},
 {"k":"mcq","q":"The probability of getting a prime number when a die is thrown is","o":["1/2","1/3","2/3","1/6"],"a":0,"x":"Primes 2, 3, 5: 3/6."},
 {"k":"mcq","q":"If P(A) = 0.35, then P(not A) is","o":["0.35","0.65","0.75","1.35"],"a":1,"x":"1 − 0.35."},
 {"k":"mcq","q":"If A and B are mutually exclusive with P(A) = 0.3 and P(B) = 0.4, then P(A ∪ B) is","o":["0.12","0.7","0.58","0.1"],"a":1,"x":"Add for mutually exclusive events."},
@@ -21,7 +21,7 @@
 {"k":"mcq","q":"In a single throw of a die, the events A = {1, 2, 3} and B = {4, 5, 6} are","o":["mutually exclusive but not exhaustive","exhaustive but not mutually exclusive","both mutually exclusive and exhaustive","neither"],"a":2,"x":"A ∩ B = φ and A ∪ B = S."},
 {"k":"ar","A":"For any event A, P(A) + P(A′) = 1.","R":"A and A′ are mutually exclusive and exhaustive.","a":0,"x":"P(A ∪ A′) = P(S) = 1 and they are disjoint; R explains A."},
 {"k":"ar","A":"If P(A) = 0.6 and P(B) = 0.7, then A and B are mutually exclusive.","R":"For mutually exclusive events, P(A ∪ B) = P(A) + P(B).","a":3,"x":"A is false: if they were mutually exclusive, P(A ∪ B) = 1.3 > 1, impossible. R is true."},
-{"k":"vsa","q":"A coin is tossed three times. How many sample points are there?","a":"8","x":"2³ = 8.","kw":["8","eight"]},
+{"k":"vsa","q":"If P(A) = 0.42, P(B) = 0.48 and P(A and B) = 0.16, find P(A or B).","a":"0.74","x":"0.42 + 0.48 − 0.16.","kw":["0.74"]},
 {"k":"vsa","q":"If P(A) = 3/5 and P(B) = 1/5 for mutually exclusive A and B, find P(A or B).","a":"4/5","x":"3/5 + 1/5.","kw":["4/5","0.8"]},
 {"k":"vsa","q":"A letter is chosen at random from the word ASSASSINATION. Find the probability that it is a vowel.","a":"6/13","x":"13 letters; vowels A, A, I, A, I, O = 6.","kw":["6/13"]},
 {"k":"w","m":2,"q":"A die is thrown. Describe the events: A = 'a number less than 7', B = 'a number greater than 7', C = 'a multiple of 3', and say which are sure or impossible.","pts":["S = {1, 2, 3, 4, 5, 6}; A = S (sure event); B = φ (impossible event).","C = {3, 6}."]},
