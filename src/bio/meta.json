@@ -3,7 +3,7 @@
  "mocks": 20,
  "paper": {
   "total": 70, "minutes": 180,
-  "note": "Board pattern: 70 marks, 3 hours, modelled on CBSE's current sample papers: Section A 16 one-mark questions (12 multiple choice and 4 assertion-reason); Section B 2-mark questions; Section C 3-mark questions; Section D 2 case-based questions of 4 marks; Section E 5-mark long answers. Where CBSE gives an internal choice, this app gives one extra question in Sections B, C and E and counts your best answers. Topics CBSE assesses only in school are left out.",
+  "note": "70 marks, 3 hours, modelled on CBSE's current sample papers: Section A 16 one-mark questions (12 multiple choice and 4 assertion-reason); Section B 2-mark questions; Section C 3-mark questions; Section D 2 case-based questions of 4 marks; Section E 5-mark long answers. Where CBSE gives an internal choice, this app gives one extra question in Sections B, C and E and counts your best answers. Topics CBSE assesses only in school are left out.",
   "secs": [
    {"part": "Section A", "title": "Questions 1 to 12: multiple choice. (12 × 1 = 12)", "kind": "mcq", "count": 12, "m": 1},
    {"part": "Section A", "title": "Questions 13 to 16: assertion-reason. (4 × 1 = 4)", "kind": "ar", "count": 4, "m": 1},
