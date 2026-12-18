@@ -1,0 +1,16 @@
+{
+ "units": [{"chs":[1,2,3],"marks":23},{"chs":[4,5,6,7,8],"marks":25},{"chs":[9,10,11],"marks":12},{"chs":[12],"marks":8},{"chs":[13,14],"marks":12}],
+ "mocks": 20,
+ "paper": {
+  "total": 80, "minutes": 180,
+  "note": "Board pattern: 80 marks, 3 hours, modelled on CBSE's current sample papers: Section A 20 one-mark questions (18 multiple choice and 2 assertion-reason); Section B 2-mark questions; Section C 3-mark questions; Section D 5-mark long answers; Section E 3 case-based questions of 4 marks. Where CBSE gives an internal choice, this app gives one extra question in Sections B, C and D and counts your best answers.",
+  "secs": [
+   {"part": "Section A", "title": "Questions 1 to 18: multiple choice. (18 × 1 = 18)", "kind": "mcq", "count": 18, "m": 1},
+   {"part": "Section A", "title": "Questions 19 and 20: assertion-reason. (2 × 1 = 2)", "kind": "ar", "count": 2, "m": 1},
+   {"part": "Section B", "title": "Answer any FIVE questions. (5 × 2 = 10)", "kind": "w2", "count": 6, "attempt": 5, "m": 2},
+   {"part": "Section C", "title": "Answer any SIX questions. (6 × 3 = 18)", "kind": "w3", "count": 7, "attempt": 6, "m": 3},
+   {"part": "Section D", "title": "Answer any FOUR questions. (4 × 5 = 20)", "kind": "w5", "count": 5, "attempt": 4, "m": 5},
+   {"part": "Section E", "title": "Case-based questions. Answer ALL. (3 × 4 = 12)", "kind": "cb", "count": 3, "m": 4}
+  ]
+ }
+}

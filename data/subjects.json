@@ -1,0 +1,50 @@
+[
+ {
+  "id": "phy",
+  "name": "Physics",
+  "short": "Physics",
+  "group": "Core subject",
+  "desc": "14 chapters, from units and measurements to oscillations and waves.",
+  "ready": true
+ },
+ {
+  "id": "chem",
+  "name": "Chemistry",
+  "short": "Chemistry",
+  "group": "Core subject",
+  "desc": "9 units, from basic concepts and atomic structure to organic chemistry and hydrocarbons.",
+  "ready": false
+ },
+ {
+  "id": "math",
+  "name": "Mathematics",
+  "short": "Maths",
+  "group": "Core subject",
+  "desc": "14 chapters, from sets, functions and trigonometry to calculus, statistics and probability.",
+  "ready": false
+ },
+ {
+  "id": "bio",
+  "name": "Biology",
+  "short": "Biology",
+  "group": "Core subject",
+  "desc": "19 chapters, from the living world and plant and animal diversity to plant and human physiology.",
+  "ready": false
+ },
+ {
+  "id": "eng",
+  "name": "English Core",
+  "short": "English",
+  "group": "Compulsory language",
+  "desc": "",
+  "ready": false
+ },
+ {
+  "id": "cs",
+  "name": "Computer Science",
+  "short": "Computer Science",
+  "group": "Optional",
+  "desc": "",
+  "ready": false
+ }
+]
