@@ -21,7 +21,7 @@
   "short": "Maths",
   "group": "Core subject",
   "desc": "14 chapters, from sets, functions and trigonometry to calculus, statistics and probability.",
-  "ready": false
+  "ready": true
  },
  {
   "id": "bio",
