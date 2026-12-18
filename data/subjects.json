@@ -29,7 +29,7 @@
   "short": "Biology",
   "group": "Core subject",
   "desc": "19 chapters, from the living world and plant and animal diversity to plant and human physiology.",
-  "ready": false
+  "ready": true
  },
  {
   "id": "eng",
